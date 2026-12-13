@@ -29,3 +29,4 @@ mem/profile.def
 mem/profile.mem
 mem/repl.dat
 mem/plain.r3
+error.log
