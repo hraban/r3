@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push: {}
+
+jobs:
+  tests:
+    name: "run-tests on ${{ matrix.config.os }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - os: ubuntu-latest
+            install: sudo apt-get install -y
+          - os: macos-latest
+            install: brew install
+    runs-on: ${{ matrix.config.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          ${{ matrix.config.install }} dos2unix
+      - run: |
+          ./run-tests.sh
